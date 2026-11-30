@@ -508,7 +508,6 @@ Vikash. ❤️</pre></details>
 })();
 ;
 (function(){
- const countdownStart=new Date('2026-11-30T23:30:00+05:30').getTime();
  const target=new Date('2026-12-01T00:00:00+05:30').getTime();
  const ids=['days','hours','minutes','seconds'];
  const startIds=['start-days','start-hours','start-minutes','start-seconds'];
@@ -522,12 +521,6 @@ Vikash. ❤️</pre></details>
  function tick(){
   const now=Date.now();
   const timer=document.getElementById('start-timer');
-  if(now<countdownStart){
-   if(timer)timer.hidden=true;
-   if(startButton)startButton.hidden=true;
-   if(startNote)startNote.textContent='A special moment is waiting for us. ❤️';
-   return;
-  }
   if(timer)timer.hidden=false;
   const diff=target-now;
   const v=diff<=0?[0,0,0,0]:[Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)];
