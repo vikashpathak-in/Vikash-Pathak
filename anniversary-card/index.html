@@ -109,6 +109,15 @@
 .story-ending p{font:14px/1.7 Arial,sans-serif;color:#806d69}
 .story-ending.closing .envelope-flap{transform:rotateX(0)}
 .story-ending.closing .envelope-letter{transform:translateY(0)}
+.story-ending{overflow-y:auto;align-items:start}
+.final-letter{width:min(740px,100%);margin:auto;background:#fffaf7;padding:clamp(24px,5vw,48px);border:1px solid #ead4d0;box-shadow:0 18px 60px #76565a24;text-align:left}
+.final-letter h2{text-align:center;margin:12px 0 26px}
+.final-letter p{font:16px/1.85 Georgia,serif;color:#6e5a57;margin:0 0 15px}
+.final-letter .kicker{text-align:center}
+.final-letter .signature{text-align:center;font-style:italic;font-size:24px;color:#b96f79;margin-top:26px}
+.start-timer{gap:12px;margin:24px 0}
+.start-timer .unit strong{font-size:clamp(28px,7vw,42px)}
+.start-button[hidden]{display:none}
 @media(max-width:650px){.envelope-art{transform:scale(.9);margin:12px auto 16px}.photo-story{padding:18px 12px 24px}.photo-story img{max-width:92vw;max-height:62svh;border-width:5px}.photo-story-caption{font-size:19px;margin:14px auto 10px}}
 
 
@@ -122,10 +131,17 @@
 <div class="start-screen" id="start-screen">
  <div class="start-panel">
   <div class="envelope-art" aria-hidden="true"><div class="envelope-body"></div><div class="envelope-letter">For my Neha ♥</div><div class="envelope-flap"></div></div>
-  <h2>A letter from my heart</h2>
-  <p>A little music, a few memories, and a lifetime of love. Tap below to begin.</p>
-  <button class="start-button" id="start-story">Start our story ♥</button>
-  <p class="music-note">Music and the story's gentle movement will begin together.</p>
+  <h2>Our story begins soon</h2>
+  <p>First, let's count down to our special moment.</p>
+  <div class="timer start-timer" aria-live="polite">
+   <div class="unit"><strong id="start-days">--</strong><span>Days</span></div>
+   <div class="unit"><strong id="start-hours">--</strong><span>Hours</span></div>
+   <div class="unit"><strong id="start-minutes">--</strong><span>Minutes</span></div>
+   <div class="unit"><strong id="start-seconds">--</strong><span>Seconds</span></div>
+  </div>
+  <p class="music-note" id="start-countdown-note">Counting down to 11:30 PM on 1 December 2026</p>
+  <button class="start-button" id="start-story" type="button" hidden>Start our story ♥</button>
+  <p class="music-note">When the countdown ends, tap Start. Our songs and photos will play together, followed by your anniversary letter.</p>
  </div>
 </div>
 <button class="scroll-toggle" id="scroll-toggle" type="button">Pause story movement</button>
@@ -444,7 +460,7 @@ Vikash. ❤️</pre></details>
   [opening,second].filter(Boolean).forEach(audio=>{audio.addEventListener('play',()=>{activeAudioTrack=audio;syncPause();});audio.addEventListener('pause',syncPause);});
 
   const ending=document.createElement('div');ending.className='story-ending';ending.id='story-ending';
-  ending.innerHTML='<div><div class="envelope-art" aria-hidden="true"><div class="envelope-body"></div><div class="envelope-letter">Forever yours ♥</div><div class="envelope-flap"></div></div><h2>My love, my Neha</h2><p>Our song may end, but our story never will.<br>Happy Anniversary. I love you. ❤️</p></div>';
+  ending.innerHTML='<div class="final-letter"><div class="kicker">A letter from my heart</div><h2>My Dear Neha</h2><p>Another year of togetherness, another year of memories, challenges, happiness and dreams.</p><p>Our journey hasn\'t always been easy. We have faced misunderstandings, arguments, financial pressures and difficult moments. Sometimes I may not understand your feelings, and sometimes I may fail to express my own properly.</p><p><strong>I don\'t want to lose you, and I never want our problems to become bigger than our love.</strong></p><p>I know you deserve happiness, peace, affection and a beautiful life. I may not have everything figured out today, but I genuinely want to build a better future with you.</p><p>We have also shared a very special dream of becoming parents. Our journey has been emotionally difficult, but I want us to face every step together, without blaming ourselves or each other. Whatever happens, I want us to remain each other\'s strength.</p><p>I want fewer arguments and more understanding. Less silence and more conversations. Less worrying about tomorrow and more beautiful moments together.</p><p>I don\'t promise that life will always be perfect. I promise to keep trying, to listen better, to understand you more and to stand beside you through difficult times.</p><p>Thank you for being part of my life, for your patience and for all the memories we have created together.</p><p><strong>My biggest wish is not just to spend many more years with you, but to make those years happier than the ones before.</strong></p><p>I love you, Neha. Today, tomorrow and always.</p><p>Happy Wedding Anniversary, my love. ❤️</p><p class="signature">Forever yours,<br>Vikash</p></div>';
   document.body.appendChild(ending);
  }
  function showPhoto(index){
@@ -494,26 +510,29 @@ Vikash. ❤️</pre></details>
 (function(){
  const target=new Date('2026-12-01T23:30:00+05:30').getTime();
  const ids=['days','hours','minutes','seconds'];
- const timer=document.querySelector('.timer');
+ const startIds=['start-days','start-hours','start-minutes','start-seconds'];
+ const timer=document.querySelector('main .countdown .timer');
  const title=document.getElementById('anniversary-title');
  const note=document.getElementById('countdown-note');
  const eyebrow=document.getElementById('hero-eyebrow');
+ const startButton=document.getElementById('start-story');
+ const startNote=document.getElementById('start-countdown-note');
  let celebrated=false;
  function tick(){
   const diff=target-Date.now();
+  const v=diff<=0?[0,0,0,0]:[Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)];
+  ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=String(v[i]).padStart(2,'0');});
+  startIds.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=String(v[i]).padStart(2,'0');});
   if(diff<=0){
+   if(startButton)startButton.hidden=false;
+   if(startNote)startNote.textContent='It is our special moment. Tap below to begin. ❤️';
    if(!celebrated){
-    ids.forEach(id=>document.getElementById(id).textContent='0');
-    if(title)title.textContent='Our anniversary begins in 30 minutes, Neha! ❤️';
-    if(note)note.textContent='It\'s almost our special day. I love you, Neha. ❤️';
+    if(title)title.textContent='Happy Anniversary, Neha! ❤️';
+    if(note)note.textContent='Our special moment is here. I love you, Neha. ❤️';
     if(eyebrow)eyebrow.textContent='Happy 5th Anniversary, my love';
-    if(timer)timer.style.display='none';
     celebrated=true;
    }
-   return;
   }
-  const v=[Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)];
-  ids.forEach((id,i)=>document.getElementById(id).textContent=String(v[i]).padStart(2,'0'));
  }
  tick();setInterval(tick,1000);
 })();
