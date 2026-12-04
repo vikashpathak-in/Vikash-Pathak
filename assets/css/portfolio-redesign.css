@@ -65,3 +65,6 @@ footer{margin-top:10px}
 @media(max-width:760px){.hero{min-height:0;padding:56px 0}.journey-grid,.blog-grid{grid-template-columns:1fr}.wrap{padding:0 18px}nav{margin:0 -18px;padding:14px 18px}nav .name{width:auto}nav a{font-size:12px}.close{transform:none}}
 @media(max-width:520px){nav{gap:10px 14px}nav .name{width:100%}.theme-toggle{margin-left:auto}.hero{padding-top:44px}h1{font-size:54px}.cta .btn{width:100%;text-align:center}.project-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+.profile-photo{display:block;width:100%;max-height:320px;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:13px;margin:0 0 24px;box-shadow:0 14px 36px rgba(27,48,78,.12)}
+@media(max-width:760px){.profile-photo{max-height:360px;object-position:center 20%}}
