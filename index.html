@@ -94,6 +94,24 @@ footer{padding:26px 0 34px;border-top:1px solid var(--rule);color:var(--muted);f
 .greeting-actions button{font:600 14px var(--sans);border:1px solid var(--accent);border-radius:6px;padding:10px 14px;cursor:pointer}
 .greeting-actions .go{background:var(--accent);color:var(--accent-ink)}
 .greeting-close{margin-left:auto;background:transparent;color:var(--accent)}
+
+.wrapped-backdrop{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px;background:rgba(8,18,20,.68);backdrop-filter:blur(5px)}
+.wrapped-backdrop.is-visible{display:grid}
+.wrapped-card{width:min(100%,680px);max-height:min(88vh,820px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:16px;padding:clamp(20px,4vw,34px);box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.wrapped-card .eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.wrapped-card h2{font:700 clamp(28px,5vw,42px)/1.08 var(--serif);margin:10px 0}
+.wrapped-card .intro{color:var(--muted);max-width:60ch}
+.wrapped-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:20px 0}
+.wrapped-projects article{background:var(--tint);border-radius:9px;padding:13px}
+.wrapped-projects strong{display:block;font:700 17px/1.2 var(--serif);margin-bottom:5px}
+.wrapped-projects span{display:block;color:var(--muted);font-size:12.5px;line-height:1.45}
+.wrapped-foot{border-top:1px solid var(--rule);padding-top:15px;color:var(--muted);font-size:14px}
+.wrapped-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.wrapped-actions button{font:600 14px var(--sans);border:1px solid var(--accent);border-radius:6px;padding:11px 15px;cursor:pointer}
+.wrapped-actions .go{background:var(--accent);color:var(--accent-ink)}
+.wrapped-actions .later{margin-left:auto;background:transparent;color:var(--accent)}
+@media print{.wrapped-backdrop{display:none!important}}
+
 @media(max-width:560px){nav{gap:12px}nav .name{width:100%}.theme-toggle{margin-left:auto}}
 .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .project-card{background:var(--surface);border:1px solid var(--rule);border-radius:9px;padding:20px;display:flex;flex-direction:column;min-height:205px}
@@ -131,6 +149,26 @@ body.concise-experience #experience .job:nth-of-type(n+3){display:none}
     <div class="greeting-actions">
       <button class="go" id="greeting-explore" type="button">Explore portfolio</button>
       <button class="greeting-close" id="greeting-close" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<div class="wrapped-backdrop" id="wrapped-backdrop" role="dialog" aria-modal="true" aria-labelledby="wrapped-popup-title">
+  <div class="wrapped-card">
+    <div class="eyebrow">2026 · Build in public</div>
+    <h2 id="wrapped-popup-title">The Year I Built a Digital Ecosystem</h2>
+    <p class="intro">This year, I turned ideas from my finance work and everyday life into practical digital projects. I learned by planning, building, connecting tools, testing and improving each project with AI-assisted guidance and hands-on practice.</p>
+    <div class="wrapped-projects">
+      <article><strong>DigiCafe</strong><span>Accounting, GST, compliance, customer enquiries, Firebase workflows and subscriber updates.</span></article>
+      <article><strong>DigiCareer</strong><span>Career resources, job discovery and AI-assisted interview practice.</span></article>
+      <article><strong>DigiTravel</strong><span>Travel planning, railway search concepts, route discovery and booking hand-offs.</span></article>
+      <article><strong>TasteHub</strong><span>Homemade vegetarian food website, menu presentation and customer ordering support.</span></article>
+      <article><strong>EduMatch</strong><span>An education platform concept connecting learners and tutors.</span></article>
+      <article><strong>SecurePDF Toolkit</strong><span>Browser-based PDF utilities and document workflow experiments.</span></article>
+    </div>
+    <div class="wrapped-foot"><strong>How I built:</strong> Start with a real problem → plan the user journey → build with web tools, databases and APIs → test and improve. <br><strong>My 2026 persona:</strong> The Dreamer, Planner &amp; Builder.</div>
+    <div class="wrapped-actions">
+      <button class="go" id="wrapped-explore" type="button">Explore all projects</button>
+      <button class="later" id="wrapped-close" type="button">Close</button>
     </div>
   </div>
 </div>
@@ -317,6 +355,16 @@ body.concise-experience #experience .job:nth-of-type(n+3){display:none}
   backdrop.addEventListener('click',function(e){if(e.target===backdrop)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&backdrop.classList.contains('is-visible'))close();});
   if(!sessionStorage.getItem('vikash-portfolio-greeting-dismissed')) window.setTimeout(()=>backdrop.classList.add('is-visible'),700);
+
+  const wrappedBackdrop=document.getElementById('wrapped-backdrop');
+  const openWrapped=()=>{wrappedBackdrop.classList.add('is-visible');};
+  const closeWrapped=()=>{wrappedBackdrop.classList.remove('is-visible');sessionStorage.setItem('vikash-portfolio-wrapped-dismissed','1');};
+  document.getElementById('wrapped-close').addEventListener('click',closeWrapped);
+  document.getElementById('wrapped-explore').addEventListener('click',function(){closeWrapped();document.getElementById('wrapped-2026').scrollIntoView({behavior:'smooth'});});
+  wrappedBackdrop.addEventListener('click',function(e){if(e.target===wrappedBackdrop)closeWrapped();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrappedBackdrop.classList.contains('is-visible'))closeWrapped();});
+  if(!sessionStorage.getItem('vikash-portfolio-wrapped-dismissed')) window.setTimeout(()=>{if(!backdrop.classList.contains('is-visible'))openWrapped();else document.getElementById('greeting-explore').addEventListener('click',openWrapped,{once:true});},2600);
+
 })();
 </script>
 <script>
