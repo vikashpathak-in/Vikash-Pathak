@@ -124,6 +124,13 @@
 .audio-shortcuts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px auto 20px}
 .audio-shortcuts button{border:1px solid #d9b9b4;background:#fffaf7;color:#80575c;border-radius:24px;padding:9px 16px;font:600 12px Arial,sans-serif;cursor:pointer}
 .audio-shortcuts button:focus-visible{outline:2px solid #80575c;outline-offset:3px}
+
+.video-download-wrap{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:min(90vw,330px)}
+.video-download-button{border:0;border-radius:28px;background:#80575c;color:#fff;padding:13px 19px;font:600 12px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 20px #49343c35}
+.video-download-button:disabled{opacity:.65;cursor:wait}
+.video-download-status{display:none;background:#fffaf7;color:#80575c;border:1px solid #ead4d0;border-radius:12px;padding:9px 12px;font:11px/1.5 Arial,sans-serif;box-shadow:0 4px 16px #49343c18}
+.video-download-status.show{display:block}
+@media(max-width:650px){.video-download-wrap{left:10px;bottom:10px;max-width:calc(100vw - 20px)}.video-download-button{padding:12px 15px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -145,6 +152,11 @@
  </div>
 </div>
 <button class="scroll-toggle" id="scroll-toggle" type="button">Pause story movement</button>
+<div class="video-download-wrap">
+ <button class="video-download-button" id="download-anniversary-video" type="button">⬇ Download Anniversary Video (MP4)</button>
+ <div class="video-download-status" id="video-download-status" role="status" aria-live="polite">Your video will be prepared on this device. Keep this page open.</div>
+</div>
+
 <header class="hero"><div class="hero-inner">
  <div class="eyebrow" id="hero-eyebrow">A story written by two hearts</div>
  <h1>Vikash <span class="amp">&</span> <em>Neha</em></h1>
@@ -602,5 +614,85 @@ Vikash. ❤️</pre></details>
 })();
 </script>
 
+
+<script>
+(function(){
+ const button=document.getElementById('download-anniversary-video');
+ const status=document.getElementById('video-download-status');
+ if(!button||!status)return;
+ const say=(message)=>{status.textContent=message;status.classList.add('show');};
+ const safeName=(name)=>name.replace(/[^a-zA-Z0-9._-]/g,'_');
+ let running=false;
+ button.addEventListener('click',async()=>{
+  if(running)return;
+  const images=[...document.querySelectorAll('.memories-grid .memory img')].filter(img=>img.complete&&img.naturalWidth>0);
+  const tracks=['opening-music','second-song'].map(id=>document.getElementById(id)).filter(Boolean);
+  if(!images.length){say('No loaded photos were found. Please reload the page and try again.');return;}
+  running=true;button.disabled=true;
+  let ffmpeg;
+  try{
+   say('Preparing the MP4 video engine. The first setup may take a little time…');
+   const {FFmpeg}=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+   const {toBlobURL}=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js');
+   ffmpeg=new FFmpeg();
+   ffmpeg.on('log',({message})=>{if(message&&/frame=|video:|audio:/.test(message))say('Creating your anniversary video… '+message.slice(0,90));});
+   ffmpeg.on('progress',({progress})=>say('Creating your MP4… '+Math.round(progress*100)+'%'));
+   const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+   await ffmpeg.load({coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')});
+   const list=[];
+   for(let i=0;i<images.length;i++){
+    say('Preparing photo '+(i+1)+' of '+images.length+'…');
+    const image=images[i];
+    const bitmap=await createImageBitmap(image);
+    const canvas=document.createElement('canvas');canvas.width=720;canvas.height=1280;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#21191e';ctx.fillRect(0,0,720,1280);
+    const scale=Math.min(720/bitmap.width,1280/bitmap.height);
+    const w=bitmap.width*scale,h=bitmap.height*scale;
+    ctx.drawImage(bitmap,(720-w)/2,(1280-h)/2,w,h);bitmap.close();
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.78));
+    const bytes=new Uint8Array(await blob.arrayBuffer());
+    const filename='photo_'+String(i).padStart(3,'0')+'.jpg';
+    await ffmpeg.writeFile(filename,bytes);
+    list.push("file '"+filename+"'");
+    list.push('duration 4');
+   }
+   list.push("file 'photo_"+String(images.length-1).padStart(3,'0')+".jpg'");
+   await ffmpeg.writeFile('slideshow.txt',new TextEncoder().encode(list.join('\n')));
+   for(let i=0;i<tracks.length;i++){
+    say('Loading music track '+(i+1)+' of '+tracks.length+'…');
+    const source=tracks[i].querySelector('source');
+    if(!source)continue;
+    const response=await fetch(new URL(source.getAttribute('src'),location.href));
+    if(!response.ok)throw new Error('Could not load the music file.');
+    await ffmpeg.writeFile('song_'+i+'.mp3',new Uint8Array(await response.arrayBuffer()));
+   }
+   say('Rendering the MP4. Please keep this page open…');
+   const args=['-f','concat','-safe','0','-i','slideshow.txt'];
+   if(tracks.length===2){
+    args.push('-i','song_0.mp3','-i','song_1.mp3','-filter_complex','[1:a][2:a]concat=n=2:v=0:a=1[a]','-map','0:v:0','-map','[a]');
+   }else if(tracks.length===1){
+    args.push('-i','song_0.mp3','-map','0:v:0','-map','1:a:0');
+   }else{
+    args.push('-map','0:v:0','-an');
+   }
+   args.push('-vf','fps=24,format=yuv420p','-c:v','libx264','-preset','ultrafast','-crf','27','-c:a','aac','-b:a','128k','-shortest','-movflags','+faststart','anniversary-neha-vikash.mp4');
+   await ffmpeg.exec(args);
+   const output=await ffmpeg.readFile('anniversary-neha-vikash.mp4');
+   const videoBlob=new Blob([output.buffer],{type:'video/mp4'});
+   const url=URL.createObjectURL(videoBlob);
+   const link=document.createElement('a');link.href=url;link.download='Vikash-Neha-5th-Anniversary.mp4';
+   document.body.appendChild(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   say('Your MP4 is ready and the download has started. ❤️');
+  }catch(error){
+   console.error(error);
+   say('MP4 creation could not finish on this browser. Try Chrome, keep this page open, and ensure you have enough free storage. '+(error&&error.message?error.message:''));
+  }finally{
+   running=false;button.disabled=false;
+   if(ffmpeg){try{ffmpeg.terminate();}catch(e){}}
+  }
+ });
+})();
+</script>
 </body>
 </html>
