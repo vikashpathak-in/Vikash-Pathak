@@ -16,7 +16,7 @@ section{padding:50px 0;border-top:1px solid var(--line)}h2{font-size:clamp(27px,
 .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 5px 20px rgba(23,33,43,.035)}.work-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.work-head h3,.project h3,.blog h3,.study h3{margin:0;font-size:19px;line-height:1.35}.meta{color:var(--muted);font-size:14px}.company{font-weight:650;color:var(--accent);margin:5px 0 12px}.card ul{margin:12px 0 0;padding-left:20px}.card li{margin:5px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.project,.blog,.study{display:flex;flex-direction:column;min-height:185px}.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:750;margin-bottom:10px}.project p,.blog p,.study p{color:var(--muted);font-size:14.5px;margin:9px 0 16px}.project a,.blog a{font-weight:650;margin-top:auto}.study .status{font-size:12px;font-weight:700;color:#326b50;margin-top:auto}
 .skills{display:flex;flex-wrap:wrap;gap:9px}.skills span{background:var(--soft);border:1px solid #dce6f3;border-radius:99px;padding:7px 12px;font-size:14px}
 .contact{display:flex;gap:18px;flex-wrap:wrap}.contact a{font-weight:650}
-footer{padding:26px 0 38px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}.footer-note{margin-top:4px}.latest-guides{padding-top:42px}
+footer{padding:26px 0 38px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}.footer-note{margin-top:4px}.latest-guides{padding-top:42px}.project-tools{margin:0 0 22px;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px}.search-label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.project-tools input{width:100%;max-width:480px;padding:11px 13px;border:1px solid #cbd5df;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.project-tools input:focus-visible,.filter-button:focus-visible{outline:3px solid rgba(36,87,166,.25);outline-offset:2px}.filter-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.filter-button{border:1px solid #cbd5df;border-radius:999px;padding:7px 12px;background:#fff;color:var(--ink);font:600 13px/1.4 inherit;cursor:pointer}.filter-button:hover,.filter-button.active{background:var(--accent);border-color:var(--accent);color:#fff}.project-count{font-size:13px;color:var(--muted);margin:12px 0 0}.project[hidden]{display:none}.project{transition:box-shadow .18s ease,border-color .18s ease}.project:hover{border-color:#c6d5e8}.empty-projects{padding:18px;border:1px dashed #b9c6d4;border-radius:10px;color:var(--muted);grid-column:1/-1}
 @media(max-width:650px){.wrap{width:min(100% - 30px,var(--max))}.hero{padding:60px 0 50px}.grid{grid-template-columns:1fr}.navlinks{gap:12px;font-size:13px}.brand{width:100%}section{padding:42px 0}.card{padding:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -55,14 +55,27 @@ footer{padding:26px 0 38px;color:var(--muted);font-size:13px;border-top:1px soli
 <section id="projects">
 <div class="eyebrow">Selected work</div><h2>Projects</h2>
 <p class="section-intro">Selected independent projects covering company data research, business information, travel technology, food services and digital platforms. Each project is labelled to distinguish live websites, concepts and work in progress.</p>
-<div class="grid">
-<article class="card project"><div class="tag">Independent data management project · Ongoing</div><h3>MCA Corporate Database & Compliance Research</h3><p><strong>32,175+ company records</strong></p><p>Collected and organised company information sourced from the Ministry of Corporate Affairs in a structured Microsoft Excel database. Fields include CIN, company name, incorporation date, company status, registered address and paid-up capital. Currently expanding company contact information fields, including email, phone, website, director and authorised representative details, while researching statutory compliance categories, filing requirements, due dates and status tracking.</p></article>
-<article class="card project"><div class="tag">Accounting & business portal · In development</div><h3>DigiCafe</h3><p>An independent digital project focused on accounting, taxation, GST and business compliance information. The work includes organising practical resources, publishing useful articles, exploring compliance reminders and developing simple tools to make routine business tasks easier. This is a personal project in progress, separate from my professional employment experience.</p></article>
-<article class="card project"><div class="tag">Web development & workflow experiments · Ongoing</div><h3>Digital Tools & Automation</h3><p>Hands-on experiments with website development, Firebase, Cloudflare Workers, Google Forms and Sheets, and email-based workflows. I use these projects to learn how web applications, data collection and simple automations can support practical business processes. Features are described as experiments or work in progress until tested.</p></article>
-<article class="card project"><div class="tag">Travel technology</div><h3>DigiTravel</h3><p><a href="https://vikashpathak-in.github.io/Digitravel/" target="_blank" rel="noopener">Visit website ↗</a></p><p>A travel-planning project exploring train search, route information, journey costs and links to official booking services.</p></article>
-<article class="card project"><div class="tag">Food & small business</div><h3>TasteHub</h3><p><a href="https://vikashpathak-in.github.io/tastehub-website/" target="_blank" rel="noopener">Visit website ↗</a></p><p>A homemade vegetarian meals website with menu updates, meal ordering information and customer communication support.</p></article>
-<article class="card project"><div class="tag">Career platform concept</div><h3>DigiCareer</h3><p><a href="https://digicareer.onrender.com/" target="_blank" rel="noopener">Visit website ↗</a></p><p>A career resource concept focused on job discovery, career information and practical interview preparation.</p></article>
-<article class="card project"><div class="tag">Education platform concept</div><h3>EduMatch</h3><p><a href="https://vikashpathak-in.github.io/EduMatch/" target="_blank" rel="noopener">Visit website ↗</a></p><p>An idea for connecting learners with tutors and making it easier to discover learning support.</p></article>
+<div class="project-tools" aria-label="Project filters">
+<label class="search-label" for="project-search">Find a project</label>
+<input id="project-search" type="search" placeholder="Search projects or keywords" autocomplete="off">
+<div class="filter-list" role="group" aria-label="Filter projects by category">
+<button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All projects</button>
+<button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data & research</button>
+<button class="filter-button" type="button" data-filter="business" aria-pressed="false">Business</button>
+<button class="filter-button" type="button" data-filter="technology" aria-pressed="false">Technology</button>
+<button class="filter-button" type="button" data-filter="career" aria-pressed="false">Career</button>
+<button class="filter-button" type="button" data-filter="education" aria-pressed="false">Education</button>
+</div>
+<p class="project-count" id="project-count" aria-live="polite">Showing 7 projects</p>
+</div>
+<div class="grid" id="project-grid">
+<article class="card project" data-category="data"><div class="tag">Independent data management project · Ongoing</div><h3>MCA Corporate Database & Compliance Research</h3><p><strong>32,175+ company records</strong></p><p>Collected and organised company information sourced from the Ministry of Corporate Affairs in a structured Microsoft Excel database. Fields include CIN, company name, incorporation date, company status, registered address and paid-up capital. Currently expanding company contact information fields, including email, phone, website, director and authorised representative details, while researching statutory compliance categories, filing requirements, due dates and status tracking.</p></article>
+<article class="card project" data-category="business"><div class="tag">Accounting & business portal · In development</div><h3>DigiCafe</h3><p>An independent digital project focused on accounting, taxation, GST and business compliance information. The work includes organising practical resources, publishing useful articles, exploring compliance reminders and developing simple tools to make routine business tasks easier. This is a personal project in progress, separate from my professional employment experience.</p></article>
+<article class="card project" data-category="technology"><div class="tag">Web development & workflow experiments · Ongoing</div><h3>Digital Tools & Automation</h3><p>Hands-on experiments with website development, Firebase, Cloudflare Workers, Google Forms and Sheets, and email-based workflows. I use these projects to learn how web applications, data collection and simple automations can support practical business processes. Features are described as experiments or work in progress until tested.</p></article>
+<article class="card project" data-category="technology"><div class="tag">Travel technology</div><h3>DigiTravel</h3><p><a href="https://vikashpathak-in.github.io/Digitravel/" target="_blank" rel="noopener">Visit website ↗</a></p><p>A travel-planning project exploring train search, route information, journey costs and links to official booking services.</p></article>
+<article class="card project" data-category="business"><div class="tag">Food & small business</div><h3>TasteHub</h3><p><a href="https://vikashpathak-in.github.io/tastehub-website/" target="_blank" rel="noopener">Visit website ↗</a></p><p>A homemade vegetarian meals website with menu updates, meal ordering information and customer communication support.</p></article>
+<article class="card project" data-category="career"><div class="tag">Career platform concept</div><h3>DigiCareer</h3><p><a href="https://digicareer.onrender.com/" target="_blank" rel="noopener">Visit website ↗</a></p><p>A career resource concept focused on job discovery, career information and practical interview preparation.</p></article>
+<article class="card project" data-category="education"><div class="tag">Education platform concept</div><h3>EduMatch</h3><p><a href="https://vikashpathak-in.github.io/EduMatch/" target="_blank" rel="noopener">Visit website ↗</a></p><p>An idea for connecting learners with tutors and making it easier to discover learning support.</p></article>
 </div>
 </section>
 <section id="blogs">
@@ -114,4 +127,47 @@ footer{padding:26px 0 38px;color:var(--muted);font-size:13px;border-top:1px soli
 </div>
 </section>
 <footer class="wrap"><div>© 2026 Vikash Pathak</div><div class="footer-note">Finance operations · Independent projects · Continuous learning</div></footer>
+<script>
+(function(){
+  const grid=document.getElementById('project-grid');
+  const search=document.getElementById('project-search');
+  const buttons=Array.from(document.querySelectorAll('.filter-button'));
+  const count=document.getElementById('project-count');
+  if(!grid||!search||!count||!buttons.length)return;
+  const cards=Array.from(grid.querySelectorAll('.project'));
+  let activeFilter='all';
+  function updateProjects(){
+    const query=search.value.trim().toLowerCase();
+    let visible=0;
+    cards.forEach(function(card){
+      const matchesCategory=activeFilter==='all'||card.dataset.category===activeFilter;
+      const matchesSearch=!query||card.textContent.toLowerCase().includes(query);
+      const show=matchesCategory&&matchesSearch;
+      card.hidden=!show;
+      if(show)visible++;
+    });
+    const empty=grid.querySelector('.empty-projects');
+    if(visible===0&&!empty){
+      const message=document.createElement('p');
+      message.className='empty-projects';
+      message.textContent='No projects match this search. Try another keyword or choose All projects.';
+      grid.appendChild(message);
+    }else if(visible>0&&empty){empty.remove();}
+    count.textContent='Showing '+visible+' of '+cards.length+' projects';
+  }
+  buttons.forEach(function(button){
+    button.addEventListener('click',function(){
+      activeFilter=button.dataset.filter;
+      buttons.forEach(function(item){
+        const selected=item===button;
+        item.classList.toggle('active',selected);
+        item.setAttribute('aria-pressed',String(selected));
+      });
+      updateProjects();
+    });
+  });
+  search.addEventListener('input',updateProjects);
+  updateProjects();
+})();
+</script>
 </body></html>
