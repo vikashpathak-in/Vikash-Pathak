@@ -23,6 +23,61 @@ footer{padding:26px 0 38px;color:var(--muted);font-size:13px;border-top:1px soli
 </style>
 </head>
 <body>
+<!-- New Year 2027 countdown and site-specific greeting -->
+<style>
+#ny27-countdown{position:relative;z-index:10000;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#8a5a22;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center}
+#ny27-countdown strong{font-weight:850;letter-spacing:.02em}
+#ny27-countdown .ny27-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+#ny27-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,28,.68)}
+#ny27-overlay.ny27-open{display:flex}
+#ny27-card{position:relative;width:min(480px,100%);padding:30px 24px;border-radius:22px;background:#fff;color:#182536;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.28);font-family:system-ui,sans-serif}
+#ny27-card .ny27-kicker{margin:0 0 8px;color:#8a5a22;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+#ny27-card h2{margin:0 0 10px;font-size:clamp(30px,7vw,42px);line-height:1.1}
+#ny27-card p{margin:0 auto 18px;max-width:390px;line-height:1.65;color:#465365}
+#ny27-card .ny27-tag{font-weight:700;color:#8a5a22}
+#ny27-close{border:0;border-radius:999px;padding:11px 22px;background:#8a5a22;color:#fff;font-weight:750;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){#ny27-card{animation:ny27-pop .35s ease-out}@keyframes ny27-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
+</style>
+<div id="ny27-countdown" role="status" aria-live="polite">
+ <strong>🎉 Happy New Year 2027</strong>
+ <span id="ny27-message">New Year countdown</span>
+ <span class="ny27-clock" id="ny27-clock">Loading…</span>
+</div>
+<div id="ny27-overlay" role="dialog" aria-modal="true" aria-labelledby="ny27-title">
+ <div id="ny27-card">
+  <p class="ny27-kicker">Vikash Pathak wishes you</p>
+  <h2 id="ny27-title">Happy New Year 2027! 🎉</h2>
+  <p class="ny27-tag">Building, learning and moving forward together.</p>
+  <p>Thank you for being part of this journey. Wishing you a focused, creative and successful 2027.</p>
+  <button id="ny27-close" type="button">Thank you</button>
+ </div>
+</div>
+<script>
+(function(){
+ const target=Date.parse('2027-01-01T00:00:00+05:30');
+ const popupStart=Date.parse('2027-01-01T08:00:00+05:30');
+ const popupEnd=Date.parse('2027-01-02T00:00:00+05:30');
+ const clock=document.getElementById('ny27-clock'),message=document.getElementById('ny27-message'),overlay=document.getElementById('ny27-overlay'),close=document.getElementById('ny27-close');
+ if(!clock||!message||!overlay||!close)return;
+ const storageKey='ny27_popup_seen_vikashpathak_20270101';
+ function tick(){
+  const now=Date.now(),diff=target-now;
+  if(diff>0){
+   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
+   message.textContent='The new year begins in';
+   clock.textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';
+  }else{message.textContent='Wishing you a bright and successful year!';clock.textContent='2027 is here ✨';}
+  if(now>=popupStart&&now<popupEnd){let seen=false;try{seen=localStorage.getItem(storageKey)==='1'}catch(e){}if(!seen)overlay.classList.add('ny27-open');}
+ }
+ function dismiss(){overlay.classList.remove('ny27-open');try{localStorage.setItem(storageKey,'1')}catch(e){}}
+ close.addEventListener('click',dismiss);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('ny27-open'))dismiss()});
+ tick();setInterval(tick,1000);
+})();
+</script>
+
+
 <header class="wrap">
 <nav aria-label="Main navigation">
 <a class="brand" href="#">Vikash Pathak</a>
@@ -171,58 +226,4 @@ footer{padding:26px 0 38px;color:var(--muted);font-size:13px;border-top:1px soli
 })();
 </script>
 <section aria-label="Latest article 31 December 2026" style="max-width:1040px;margin:26px auto;padding:20px;border:1px solid #d9e2ea;border-radius:14px;background:#fff;color:#203040"><p>Practical Accounting Activities · Latest article · 31 December 2026</p><h2><a href="blog-practical-accounting-prepaid-expense-amortisation-schedule-2026-12-31.html">Practical Accounting Activities: Prepaid Expense Schedule and Monthly Amortisation</a></h2><p>A fictional prepaid insurance example with monthly allocation, Excel formulas and month-end controls.</p><a href="blog-practical-accounting-prepaid-expense-amortisation-schedule-2026-12-31.html">Read the latest guide →</a> · <a href="blogs.html">All articles</a></section>
-<!-- New Year 2027 countdown and site-specific greeting -->
-<style>
-#ny27-countdown{position:relative;z-index:10000;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#8a5a22;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center}
-#ny27-countdown strong{font-weight:850;letter-spacing:.02em}
-#ny27-countdown .ny27-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
-#ny27-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,28,.68)}
-#ny27-overlay.ny27-open{display:flex}
-#ny27-card{position:relative;width:min(480px,100%);padding:30px 24px;border-radius:22px;background:#fff;color:#182536;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.28);font-family:system-ui,sans-serif}
-#ny27-card .ny27-kicker{margin:0 0 8px;color:#8a5a22;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-#ny27-card h2{margin:0 0 10px;font-size:clamp(30px,7vw,42px);line-height:1.1}
-#ny27-card p{margin:0 auto 18px;max-width:390px;line-height:1.65;color:#465365}
-#ny27-card .ny27-tag{font-weight:700;color:#8a5a22}
-#ny27-close{border:0;border-radius:999px;padding:11px 22px;background:#8a5a22;color:#fff;font-weight:750;cursor:pointer}
-@media(prefers-reduced-motion:no-preference){#ny27-card{animation:ny27-pop .35s ease-out}@keyframes ny27-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
-</style>
-<div id="ny27-countdown" role="status" aria-live="polite">
- <strong>🎉 Happy New Year 2027</strong>
- <span id="ny27-message">New Year countdown</span>
- <span class="ny27-clock" id="ny27-clock">Loading…</span>
-</div>
-<div id="ny27-overlay" role="dialog" aria-modal="true" aria-labelledby="ny27-title">
- <div id="ny27-card">
-  <p class="ny27-kicker">Vikash Pathak wishes you</p>
-  <h2 id="ny27-title">Happy New Year 2027! 🎉</h2>
-  <p class="ny27-tag">Building, learning and moving forward together.</p>
-  <p>Thank you for being part of this journey. Wishing you a focused, creative and successful 2027.</p>
-  <button id="ny27-close" type="button">Thank you</button>
- </div>
-</div>
-<script>
-(function(){
- const target=Date.parse('2027-01-01T00:00:00+05:30');
- const popupStart=Date.parse('2027-01-01T08:00:00+05:30');
- const popupEnd=Date.parse('2027-01-02T00:00:00+05:30');
- const clock=document.getElementById('ny27-clock'),message=document.getElementById('ny27-message'),overlay=document.getElementById('ny27-overlay'),close=document.getElementById('ny27-close');
- if(!clock||!message||!overlay||!close)return;
- const storageKey='ny27_popup_seen_vikashpathak_20270101';
- function tick(){
-  const now=Date.now(),diff=target-now;
-  if(diff>0){
-   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
-   message.textContent='The new year begins in';
-   clock.textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';
-  }else{message.textContent='Wishing you a bright and successful year!';clock.textContent='2027 is here ✨';}
-  if(now>=popupStart&&now<popupEnd){let seen=false;try{seen=localStorage.getItem(storageKey)==='1'}catch(e){}if(!seen)overlay.classList.add('ny27-open');}
- }
- function dismiss(){overlay.classList.remove('ny27-open');try{localStorage.setItem(storageKey,'1')}catch(e){}}
- close.addEventListener('click',dismiss);
- overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('ny27-open'))dismiss()});
- tick();setInterval(tick,1000);
-})();
-</script>
-
 </body></html>
