@@ -31,8 +31,19 @@ main{min-width:0}.hero{padding:55px 48px 49px;background:var(--accent2);color:#f
 .space-empty{background:var(--paper);border:1px dashed #b9d6e8;border-radius:15px;padding:25px}.space-empty h3{font:700 17px Manrope,sans-serif;margin:0 0 6px}.space-empty p{font-size:13px;color:var(--muted);margin:0 0 10px}.space-post ul{padding-left:20px;color:var(--muted);font-size:13px;margin:4px 0 14px}.space-post li{margin:4px 0}.space-post strong{color:var(--ink)}.space-note{display:inline-block;margin-top:13px;padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--accent2);font-size:11px;font-weight:700}
 .contact-panel{background:#e7f2f9;border-radius:15px;padding:23px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.contact-panel h2{font:800 23px Manrope;letter-spacing:-.04em;margin:0 0 4px}.contact-panel p{font-size:13px;color:var(--muted);margin:0}.contact-links{display:flex;gap:9px;flex-wrap:wrap}.contact-links a{padding:9px 13px;background:var(--accent2);color:#fff;border-radius:8px;font-size:11px;font-weight:700}
 footer{padding:22px 0 35px;color:var(--muted);font-size:11px}
-@media(max-width:850px){.layout{grid-template-columns:1fr;gap:18px}.sidebar{position:static;max-height:none}.side-links{grid-template-columns:repeat(4,1fr)}.side-links a{text-align:center}.side-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.side-heading{margin-top:16px}}
-@media(max-width:560px){.shell{width:calc(100% - 26px)}.layout{padding-top:13px}.sidebar{padding:19px}.side-links{grid-template-columns:repeat(2,1fr)}.hero{padding:36px 23px;border-radius:17px}.project-grid{grid-template-columns:1fr}.project{min-height:175px}.side-posts{grid-template-columns:1fr}.section{padding-top:30px}}
+@media(max-width:850px){
+.mobile-intro{display:block;color:var(--muted);font-size:13px;line-height:1.55;margin:12px 0 16px}
+.layout{grid-template-columns:1fr;gap:18px}
+.sidebar{position:static;max-height:none;text-align:center;padding:22px}
+.profile-photo{margin:0 auto}
+.side-name{margin-top:12px}
+.side-location{margin:7px 0 15px}
+.side-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 0}
+.side-links a{background:var(--soft);border:1px solid var(--line);padding:12px 10px;border-radius:11px;text-align:center;font-weight:700;color:var(--accent2)}
+.side-posts,.side-heading,.all-blogs{display:none}
+.side-social{justify-content:center;margin-top:14px}
+}
+@media(max-width:560px){.hero{padding:26px 20px}.hero h1{font-size:34px}.hero p.intro{font-size:13px}.side-links a{min-height:46px;display:flex;align-items:center;justify-content:center}.shell{width:calc(100% - 26px)}.layout{padding-top:13px}.sidebar{padding:19px}.side-links{grid-template-columns:repeat(2,1fr)}.hero{padding:36px 23px;border-radius:17px}.project-grid{grid-template-columns:1fr}.project{min-height:175px}.side-posts{grid-template-columns:1fr}.section{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project{transition:none}}
 </style>
 </head>
@@ -42,6 +53,7 @@ footer{padding:22px 0 35px;color:var(--muted);font-size:11px}
 <img class="profile-photo" src="profile-photo.jpg" alt="View larger profile photo" width="88" height="88" id="profilePhoto" tabindex="0" role="button" aria-label="Open larger profile photo">
 <div class="side-name">Vikash Pathak</div>
 <p class="side-role">Finance, business systems & digital projects</p>
+<p class="mobile-intro">I work in accounting and finance, and enjoy learning, exploring technology and building digital projects.</p>
 <p class="side-location">Bengaluru, India</p>
 <nav class="side-links" aria-label="Portfolio navigation">
 <a href="#home">Overview</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#my-space">My Space</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
