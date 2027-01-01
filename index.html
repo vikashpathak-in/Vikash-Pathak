@@ -13,7 +13,7 @@
 :root{--bg:#f5f2ec;--paper:#fffefa;--ink:#20251f;--muted:#697168;--line:#e7e2d8;--accent:#876b42;--accent2:#33483b;--soft:#eee9df;--shadow:0 14px 38px rgba(44,40,31,.07)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}a:hover{color:var(--accent);text-decoration:underline}.shell{width:min(1180px,calc(100% - 42px));margin:0 auto}.layout{display:grid;grid-template-columns:286px minmax(0,1fr);gap:28px;align-items:start;padding:28px 0 60px}
 .sidebar{position:sticky;top:22px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:25px 22px;box-shadow:var(--shadow);max-height:calc(100vh - 44px);overflow:auto}
-.monogram{width:54px;height:54px;border-radius:17px;background:var(--accent2);color:#fff;display:grid;place-items:center;font:800 20px Manrope,sans-serif;letter-spacing:-.06em}
+.profile-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 22%;display:block;border:3px solid #e6dfd2;box-shadow:0 5px 16px rgba(44,40,31,.12)}
 .side-name{font:800 23px/1.2 Manrope,sans-serif;letter-spacing:-.05em;margin:17px 0 5px}.side-role{color:var(--muted);font-size:13px;margin:0}.side-location{font-size:12px;color:var(--accent);margin:12px 0 20px}
 .side-links{display:grid;gap:5px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.side-links a{padding:7px 9px;border-radius:8px;font-size:13px;color:#4d574e}.side-links a:hover{background:var(--soft);text-decoration:none}
 .side-heading,.eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.side-heading{margin:20px 0 10px}.side-post{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.side-post:last-child{border-bottom:0}.side-post strong{display:block;font-size:12px;line-height:1.45;font-weight:700}.side-post span{display:block;font-size:10px;color:var(--muted);margin-top:4px}.all-blogs{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:var(--accent)}
@@ -32,7 +32,7 @@ footer{padding:22px 0 35px;color:var(--muted);font-size:11px}
 <body>
 <div class="shell layout">
 <aside class="sidebar" aria-label="Portfolio sidebar">
-<div class="monogram" aria-hidden="true">VP</div>
+<img class="profile-photo" src="profile-photo.jpg" alt="Vikash Pathak" width="88" height="88">
 <div class="side-name">Vikash Pathak</div>
 <p class="side-role">Finance, business systems & digital projects</p>
 <p class="side-location">Bengaluru, India</p>
