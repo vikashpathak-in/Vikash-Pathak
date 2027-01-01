@@ -16,6 +16,10 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}a:hover{color:var(--accent);text-decoration:underline}.shell{width:min(1180px,calc(100% - 42px));margin:0 auto}.layout{display:grid;grid-template-columns:286px minmax(0,1fr);gap:28px;align-items:start;padding:28px 0 60px}
 .sidebar{position:sticky;top:22px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:25px 22px;box-shadow:var(--shadow);max-height:calc(100vh - 44px);overflow:auto}
 .profile-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 22%;display:block;border:3px solid #e6dfd2;box-shadow:0 5px 16px rgba(44,40,31,.12)}
+.profile-photo{cursor:zoom-in;transition:transform .2s ease}.profile-photo:hover{transform:scale(1.04)}
+.photo-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(15,20,16,.88);display:none;align-items:center;justify-content:center;padding:24px}
+.photo-lightbox.open{display:flex}.photo-lightbox img{max-width:min(92vw,720px);max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 20px 70px rgba(0,0,0,.4)}
+.photo-lightbox button{position:absolute;top:18px;right:20px;border:1px solid rgba(255,255,255,.5);background:#fff;color:#20251f;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer;line-height:1}
 .side-name{font:800 23px/1.2 Manrope,sans-serif;letter-spacing:-.05em;margin:17px 0 5px}.side-role{color:var(--muted);font-size:13px;margin:0}.side-location{font-size:12px;color:var(--accent);margin:12px 0 20px}
 .side-links{display:grid;gap:5px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.side-links a{padding:7px 9px;border-radius:8px;font-size:13px;color:#4d574e}.side-links a:hover{background:var(--soft);text-decoration:none}
 .side-heading,.eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.side-heading{margin:20px 0 10px}.side-post{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.side-post:last-child{border-bottom:0}.side-post strong{display:block;font-size:12px;line-height:1.45;font-weight:700}.side-post span{display:block;font-size:10px;color:var(--muted);margin-top:4px}.all-blogs{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:var(--accent)}
@@ -34,7 +38,7 @@ footer{padding:22px 0 35px;color:var(--muted);font-size:11px}
 <body>
 <div class="shell layout">
 <aside class="sidebar" aria-label="Portfolio sidebar">
-<img class="profile-photo" src="profile-photo.jpg" alt="Vikash Pathak" width="88" height="88">
+<img class="profile-photo" src="profile-photo.jpg" alt="View larger profile photo" width="88" height="88" id="profilePhoto" tabindex="0" role="button" aria-label="Open larger profile photo">
 <div class="side-name">Vikash Pathak</div>
 <p class="side-role">Finance, business systems & digital projects</p>
 <p class="side-location">Bengaluru, India</p>
@@ -90,5 +94,23 @@ footer{padding:22px 0 35px;color:var(--muted);font-size:11px}
 <footer>© 2027 Vikash Pathak · Personal portfolio</footer>
 </main>
 </div>
+<div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Profile photo preview">
+<button type="button" id="closePhoto" aria-label="Close photo preview">×</button>
+<img src="profile-photo.jpg" alt="Vikash Pathak">
+</div>
+<script>
+(function(){
+ const photo=document.getElementById('profilePhoto');
+ const lightbox=document.getElementById('photoLightbox');
+ const close=document.getElementById('closePhoto');
+ function openPhoto(){lightbox.classList.add('open');close.focus();}
+ function closePhoto(){lightbox.classList.remove('open');photo.focus();}
+ photo.addEventListener('click',openPhoto);
+ photo.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto();}});
+ close.addEventListener('click',closePhoto);
+ lightbox.addEventListener('click',function(e){if(e.target===lightbox)closePhoto();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lightbox.classList.contains('open'))closePhoto();});
+})();
+</script>
 </body>
 </html>
